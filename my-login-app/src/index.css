@@ -1,0 +1,178 @@
+/* Root and body styling */
+:root {
+  font-family: 'Poppins', sans-serif;
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  font-family: inherit;
+  overflow: hidden; /* to prevent scroll from floating shapes */
+  position: relative;
+}
+
+/* Decorative floating blobs */
+body::before,
+body::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.3;
+  filter: blur(100px);
+  animation: float 15s infinite alternate;
+  z-index: 0;
+}
+
+body::before {
+  width: 300px;
+  height: 300px;
+  background: #ff6b81;
+  top: -100px;
+  left: -100px;
+}
+
+body::after {
+  width: 400px;
+  height: 400px;
+  background: #5eead4;
+  bottom: -150px;
+  right: -150px;
+  animation-duration: 20s;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) translateX(0); }
+  100% { transform: translateY(50px) translateX(30px); }
+}
+
+/* Login container */
+.login-container {
+  position: relative;
+  background: #ffffff;
+  width: 380px;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+  text-align: center;
+  z-index: 1;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+}
+
+/* Heading */
+.login-container h1 {
+  margin-bottom: 25px;
+  font-size: 2em;
+  color: #c9da9a;
+  position: relative;
+  z-index: 2;
+}
+
+/* Inputs */
+.login-container input {
+  width: 90%;
+  padding: 12px 15px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.login-container input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+  outline: none;
+}
+
+/* Button */
+.login-container button {
+  width: 95%;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: rgb(0, 0, 0);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.login-container button:hover {
+  background: linear-gradient(135deg, #41499c, #c7c4da);
+  transform: translateY(-2px);
+}
+
+/* Paragraph / forgot password */
+.login-container p {
+  font-size: 0.9em;
+  color: #ccc;
+  margin-top: 10px;
+}
+
+/* Light mode override (optional) */
+@media (prefers-color-scheme: light) {
+  body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+  }
+  .login-container {
+    background: #ffffff;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+  }
+}
+.toggle-link {
+  font-size: 0.9em;
+  color: #666;
+  margin-top: 15px;
+}
+
+.toggle-link span {
+  color: #667eea;
+  cursor: pointer;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.toggle-link span:hover {
+  color: #5a67d8;
+}
+/* Hand emoji wave animation */
+.wave-hand {
+  display: inline-block;
+  transform-origin: 70% 70%; /* pivot like a waving hand */
+  transition: transform 0.3s ease;
+  cursor: default;
+}
+
+.wave-hand:hover {
+  animation: wave 0.8s ease-in-out 1;
+}
+
+@keyframes wave {
+  0% { transform: rotate(0deg); }
+  15% { transform: rotate(20deg); }
+  30% { transform: rotate(-15deg); }
+  45% { transform: rotate(10deg); }
+  60% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+  100% { transform: rotate(0deg); }
+}
+.login-container {
+  background-color: rgba(37, 2, 2, 0.3); /* 40% transparent */
+  padding: 30px 40px;
+  border-radius: 8px;
+}
